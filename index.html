@@ -3,138 +3,1138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff5fb">
-<title>HOSHII — Your Little Universe</title>
+<meta name="theme-color" content="#fff5f5">
+<title>KITHI — Your Little Universe</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
-:root{--ink:#30283d;--muted:#8d819c;--pink:#f48fbd;--pink2:#ffe0ef;--lav:#b8a4f4;--lav2:#eee8ff;--blue:#a9d9ef;--mint:#bce9d9;--cream:#fffaf5;--line:#f0e7f0;--shadow:0 16px 45px #6d4c7d12}
-*{box-sizing:border-box}body{margin:0;background:#fff9fc;color:var(--ink);font-family:'Nunito',sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 8% 10%,#ffe6f2 0,transparent 26%),radial-gradient(circle at 90% 15%,#eee8ff 0,transparent 28%),radial-gradient(circle at 70% 90%,#e6f8f1 0,transparent 25%)}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
-.app{display:grid;grid-template-columns:250px 1fr;max-width:1600px;margin:auto;min-height:100vh;padding:18px;gap:18px}
-.sidebar,.panel,.topbar,.hero{background:#ffffffd9;border:1px solid #fff;border-radius:25px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-.sidebar{padding:24px 17px;display:flex;flex-direction:column;position:sticky;top:18px;height:calc(100vh - 36px)}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 28px}.brandmark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#ffb9d9,#c4b2ff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 18px #e9a9d055}.brand strong{font-size:20px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:800}
-.nav-label{font-size:10px;letter-spacing:2px;color:#b1a5b8;font-weight:900;padding:12px 12px 8px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:14px;background:transparent;color:#766b83;text-align:left;font-weight:800;transition:.2s}.nav button span{font-size:18px;width:22px;text-align:center}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#fff0f7,#f3efff);color:#a65d94;transform:translateX(2px)}
-.side-bottom{margin-top:auto}.quote{background:linear-gradient(135deg,#fff0f7,#f1edff);border-radius:18px;padding:15px;font-size:12px;color:#82748e;line-height:1.6}.quote b{display:block;color:#a65d94;margin-bottom:5px}.profile{display:flex;align-items:center;gap:10px;padding:17px 7px 0}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffd4e7,#d9d0ff);display:grid;place-items:center;font-size:20px}.profile b{font-size:13px}.profile small{display:block;color:var(--muted);font-size:11px}
-main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;margin-bottom:18px}.crumb{font-weight:900;font-size:13px}.crumb small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}.topright{display:flex;align-items:center;gap:15px}.date{text-align:right;font-size:12px;font-weight:800}.date small{display:block;color:var(--muted);font-weight:600}.clock{background:#fff1f7;padding:9px 13px;border-radius:13px;color:#b25f96;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
-.hero{padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative;background:linear-gradient(110deg,#fff0f7 0%,#f5f0ff 62%,#effaff 100%);margin-bottom:18px;min-height:180px}.hero:after{content:"✦ ｡ﾟ☆ ﾟ｡ ✧";position:absolute;right:22%;top:16px;color:#e6a9cc;font-size:22px;letter-spacing:12px;opacity:.65}.hero h1{font-size:clamp(25px,3vw,37px);line-height:1.15;margin:7px 0 9px;letter-spacing:-1px}.hero p{color:#8a7d96;margin:0;font-size:13px}.eyebrow{font-size:10px;letter-spacing:2px;color:#b56f9b;font-weight:900}.hero-art{width:190px;height:130px;flex-shrink:0;position:relative;display:grid;place-items:center}.moon{width:110px;height:110px;border-radius:50%;background:linear-gradient(145deg,#ffd6e9,#d7caff);box-shadow:0 12px 30px #d5b1e866;display:grid;place-items:center;font-size:62px;transform:rotate(-8deg)}.spark{position:absolute;font-size:22px;color:#c69ce9}.s1{top:2px;left:12px}.s2{bottom:8px;right:0}.s3{top:10px;right:15px}
-.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.panel{padding:20px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.panel h2{font-size:16px;margin:0;font-weight:900}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{background:#f7f1fa;color:#9a82a9;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:900}
-.task-form{display:flex;gap:8px;margin-bottom:12px}.task-form input,.note-area,.field{border:1px solid var(--line);background:#fffafd;border-radius:12px;padding:11px 13px;outline:none;color:var(--ink);min-width:0}.task-form input{flex:1}.task-form input:focus,.note-area:focus,.field:focus{border-color:#e9a6ca;box-shadow:0 0 0 3px #ffe9f3}.add{background:linear-gradient(135deg,#f6a5ca,#bca8f5);color:white;border-radius:12px;padding:0 16px;font-weight:900}
-.tasks{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid #f4edf4;border-radius:13px;background:#fffefe}.task input{accent-color:#e98fba;width:16px;height:16px}.task span{flex:1;font-size:12px;font-weight:700}.task.done span{text-decoration:line-through;color:#b6aebb}.task small{color:#b5a9bb;font-size:10px}.delete{background:none;color:#c8b9ca;font-size:16px;padding:3px}.delete:hover{color:#e47da9}.empty{color:#b3a8b7;text-align:center;padding:22px;font-size:12px}
-.progress-wrap{display:flex;align-items:center;gap:14px;margin:14px 0 5px}.bar{height:9px;border-radius:20px;background:#f5edf5;flex:1;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f49ac2,#b9a7f5);border-radius:20px;transition:.3s}.progress-num{font-size:12px;font-weight:900;color:#a66e9d}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:15px;border-radius:16px;background:#fff5fa}.stat:nth-child(2){background:#f5f1ff}.stat:nth-child(3){background:#effaf6}.stat:nth-child(4){background:#fff8ed}.stat .ico{font-size:20px}.stat b{display:block;font-size:23px;margin-top:6px}.stat small{color:var(--muted);font-size:10px;font-weight:800}
-.timer{text-align:center;padding:8px 0 2px}.timer-mode{display:inline-flex;background:#f7f1fa;border-radius:30px;padding:4px;gap:3px}.timer-mode button{padding:7px 12px;background:transparent;border-radius:25px;color:#94849c;font-size:10px;font-weight:900}.timer-mode button.active{background:white;color:#b05d91;box-shadow:0 2px 8px #6e4c7d12}.time-display{font-size:54px;font-weight:900;letter-spacing:2px;margin:12px 0 3px;font-variant-numeric:tabular-nums}.timer-caption{font-size:11px;color:var(--muted)}.timer-actions{display:flex;justify-content:center;gap:8px;margin-top:15px}.timer-actions button{padding:10px 18px;border-radius:12px;background:linear-gradient(135deg,#f3a0c5,#b6a5f0);color:white;font-weight:900;font-size:11px}.timer-actions .secondary{background:#f6f0f7;color:#8d7b97}
-.habit-list{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800}.habit input{accent-color:#e995bf;width:16px;height:16px}.habit em{margin-left:auto;font-style:normal;color:#b5a8bd;font-size:10px}
-.note-area{width:100%;min-height:112px;resize:vertical;font-size:12px;line-height:1.6}.save-line{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.save-line small{color:#aa9eb1;font-size:10px}.save-btn{background:#f5effa;color:#9677a5;border-radius:10px;padding:8px 12px;font-size:10px;font-weight:900}
-.page{display:none}.page.active{display:block}.activity-list{display:grid;gap:9px}.activity-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#fff8fc}.activity-row .emoji{font-size:20px}.activity-row b{font-size:12px}.activity-row small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.activity-row time{margin-left:auto;color:#b39eaf;font-size:10px}
-.footer{text-align:center;color:#b6a9b9;font-size:10px;padding:10px 0 20px;letter-spacing:.5px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#43364d;color:white;padding:11px 18px;border-radius:30px;font-size:12px;transition:.25s;pointer-events:none;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.app{grid-template-columns:1fr;padding:10px}.sidebar{position:relative;top:0;height:auto;padding:13px}.brand{padding:2px 6px 12px}.nav{grid-template-columns:repeat(4,1fr)}.nav-label,.side-bottom{display:none}.nav button{justify-content:center;padding:9px 5px;font-size:10px;gap:4px;flex-direction:column}.nav button span{font-size:17px}.topbar{margin-bottom:12px}.grid{grid-template-columns:1fr}.hero{padding:22px}.hero-art{width:120px}.moon{width:90px;height:90px;font-size:50px}}
-@media(max-width:520px){.date{display:none}.topbar{padding:12px}.hero-art{width:80px}.moon{width:72px;height:72px;font-size:40px}.hero:after{display:none}.hero{min-height:145px;padding:18px}.hero p{max-width:230px}.stat-grid{gap:7px}.panel{padding:16px}.time-display{font-size:46px}}
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --red: #b21c32;
+  --dark: #32151a;
+  --pink: #ffe0e2;
+  --muted: #956c72;
+  --line: #f3dfe0;
+  --shadow: 0 16px 45px #7b1e2b14;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff8f6;
+  color: var(--dark);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 8% 10%,#ffe5e5,transparent 27%),
+    radial-gradient(circle at 90% 15%,#f8dfe2,transparent 30%),
+    radial-gradient(circle at 70% 90%,#fff0eb,transparent 25%);
+}
+
+/* CHERRY BLOSSOMS */
+.sakura-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.petal {
+  position: absolute;
+  top: -35px;
+  width: 13px;
+  height: 18px;
+  border-radius: 85% 0 85% 0;
+  background: linear-gradient(145deg,#ffd8dc,#e94b61);
+  animation: petal-fall linear infinite;
+  opacity: .7;
+}
+
+.petal:nth-child(3n) {
+  width: 9px;
+  height: 13px;
+  background: linear-gradient(145deg,#fff0ef,#f3a0a9);
+}
+
+@keyframes petal-fall {
+  0% { transform: translate(0,-5vh) rotate(0deg); }
+  50% { transform: translate(65px,55vh) rotate(300deg); }
+  100% { transform: translate(-35px,112vh) rotate(650deg); }
+}
+
+button,input,textarea { font: inherit; }
+button { cursor: pointer; border: 0; }
+
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  max-width: 1600px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 18px;
+  gap: 18px;
+}
+
+.sidebar,.panel,.topbar,.hero {
+  background: #ffffffdf;
+  border: 1px solid white;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.sidebar {
+  padding: 24px 17px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 28px;
+}
+
+.brandmark {
+  width: 43px;
+  height: 43px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#ff9c9f,#b9152e);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand strong {
+  font-family: 'Black Ops One','Bebas Neue',Impact,sans-serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+  color: #a80f26;
+  text-shadow: 1px 2px 0 #ffd5d8,2px 4px 0 #eaa0a5;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b1a5b8;
+  font-weight: 900;
+  padding: 12px;
+}
+
+.nav { display: grid; gap: 6px; }
+
+.nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: transparent;
+  color: #766b83;
+  text-align: left;
+  font-weight: 800;
+}
+
+.nav button span { font-size: 18px; width: 22px; }
+
+.nav button:hover,.nav button.active {
+  background: linear-gradient(100deg,#fff0ef,#fbe1e3);
+  color: var(--red);
+}
+
+.side-bottom { margin-top: auto; }
+
+.quote {
+  background: linear-gradient(135deg,#fff0ef,#fbe3e5);
+  border-radius: 18px;
+  padding: 15px;
+  font-size: 12px;
+  color: #906b70;
+  line-height: 1.6;
+}
+
+.quote b {
+  display: block;
+  color: var(--red);
+  margin-bottom: 5px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 7px 0;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ffd4e7,#d9d0ff);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.profile b { font-size: 13px; }
+.profile small { display: block; color: var(--muted); }
+
+main { min-width: 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 20px;
+  margin-bottom: 18px;
+}
+
+.crumb { font-weight: 900; font-size: 13px; }
+.crumb small { display: block; color: var(--muted); font-size: 11px; }
+
+.topright { display: flex; align-items: center; gap: 15px; }
+.date { text-align: right; font-size: 12px; font-weight: 800; }
+.date small { display: block; color: var(--muted); }
+
+.clock {
+  background: #fff0ef;
+  padding: 9px 13px;
+  border-radius: 13px;
+  color: var(--red);
+  font-weight: 900;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* HERO */
+.hero {
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(110deg,#fff0ef,#f9dfe1 62%,#f7e8e5);
+  margin-bottom: 18px;
+  min-height: 180px;
+}
+
+.hero h1 {
+  font-size: clamp(25px,3vw,37px);
+  line-height: 1.15;
+  margin: 7px 0 9px;
+}
+
+.hero p { color: #8a7d96; font-size: 13px; }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+  font-weight: 900;
+}
+
+.hero-art {
+  width: 230px;
+  height: 160px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pirate-art {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 13px #8e1c2c30);
+}
+
+.spark {
+  position: absolute;
+  font-size: 22px;
+  color: var(--red);
+}
+
+.s1 { top: 2px; left: 12px; }
+.s2 { bottom: 8px; right: 0; }
+.s3 { top: 10px; right: 15px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.panel h2 { font-size: 16px; margin: 0; }
+.sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+.pill {
+  background: #fff0ef;
+  color: #a34c59;
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.task-form { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.task-form input,.note-area {
+  border: 1px solid var(--line);
+  background: #fffafd;
+  border-radius: 12px;
+  padding: 11px 13px;
+  outline: none;
+  color: var(--dark);
+  min-width: 0;
+}
+
+.task-form input { flex: 1; }
+
+.task-form input:focus,.note-area:focus {
+  border-color: #e36a78;
+  box-shadow: 0 0 0 3px #ffe4e5;
+}
+
+.add {
+  background: linear-gradient(135deg,#ef6875,#a80f26);
+  color: white;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-weight: 900;
+}
+
+.tasks { display: grid; gap: 8px; }
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #f4edf4;
+  border-radius: 13px;
+  background: white;
+}
+
+.task input { accent-color: #c62940; }
+.task span { flex: 1; font-size: 12px; font-weight: 700; }
+.task.done span { text-decoration: line-through; color: #b6aebb; }
+.delete { background: none; color: #c8b9ca; font-size: 18px; }
+.empty { color: #b3a8b7; text-align: center; padding: 22px; font-size: 12px; }
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 5px;
+}
+
+.bar {
+  height: 9px;
+  border-radius: 20px;
+  background: #f5edf5;
+  flex: 1;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#f06b78,#a80f26);
+  border-radius: 20px;
+}
+
+.progress-num { font-size: 12px; font-weight: 900; color: var(--red); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.stat { padding: 15px; border-radius: 16px; background: #fff0ef; }
+.stat:nth-child(2) { background: #f5e9eb; }
+.stat:nth-child(3) { background: #f9eeee; }
+.stat:nth-child(4) { background: #fff5ed; }
+.stat .ico { font-size: 20px; }
+.stat b { display: block; font-size: 23px; margin-top: 6px; }
+.stat small { color: var(--muted); font-size: 10px; font-weight: 800; }
+
+.timer { text-align: center; padding: 8px 0 2px; }
+
+.timer-mode {
+  display: inline-flex;
+  background: #fff0ef;
+  border-radius: 30px;
+  padding: 4px;
+  gap: 3px;
+}
+
+.timer-mode button {
+  padding: 7px 12px;
+  background: transparent;
+  border-radius: 25px;
+  color: #94849c;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.timer-mode button.active { background: white; color: var(--red); }
+
+.time-display {
+  font-size: 54px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 12px 0 3px;
+}
+
+.timer-caption { font-size: 11px; color: var(--muted); }
+
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.timer-actions button {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#ef6875,#a80f26);
+  color: white;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+.timer-actions .secondary { background: #fbe8e8; color: #945b62; }
+
+.habit-list { display: grid; gap: 9px; }
+
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.habit input { accent-color: #c62940; }
+.habit em { margin-left: auto; font-style: normal; }
+
+.note-area {
+  width: 100%;
+  min-height: 112px;
+  resize: vertical;
+  font-size: 12px;
+}
+
+.save-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.save-btn {
+  background: #fff0ef;
+  color: #a34c59;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.footer {
+  text-align: center;
+  color: #b6a9b9;
+  font-size: 10px;
+  padding: 10px 0 20px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%,20px);
+  opacity: 0;
+  background: #43364d;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  transition: .25s;
+  pointer-events: none;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%,0); }
+
+@media(max-width:900px) {
+  .app { grid-template-columns: 1fr; padding: 10px; }
+  .sidebar { position: relative; top: 0; height: auto; padding: 13px; }
+  .brand { padding: 2px 6px 12px; }
+  .nav { grid-template-columns: repeat(4,1fr); }
+  .nav-label,.side-bottom { display: none; }
+  .nav button { justify-content: center; padding: 9px 5px; font-size: 10px; gap: 4px; flex-direction: column; }
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 22px; }
+  .hero-art { width: 120px; }
+}
+
+@media(max-width:520px) {
+  .date { display: none; }
+  .topbar { padding: 12px; }
+  .hero-art { width: 80px; }
+  .hero { min-height: 145px; padding: 18px; }
+  .panel { padding: 16px; }
+  .time-display { font-size: 46px; }
+}
 </style>
 </head>
+
 <body>
+
+<div class="sakura-layer" id="sakuraLayer"></div>
+
 <div class="app">
+
 <aside class="sidebar">
-  <div class="brand"><div class="brandmark">🌸</div><div><strong>HOSHII</strong><small>YOUR LITTLE UNIVERSE</small></div></div>
+
+  <div class="brand">
+    <div class="brandmark">🌺</div>
+    <div>
+      <strong>KITHI</strong>
+      <small>YOUR LITTLE UNIVERSE</small>
+    </div>
+  </div>
+
   <div class="nav-label">WORKSPACE</div>
+
   <nav class="nav">
     <button class="active" data-page="home"><span>⌂</span>Home</button>
     <button data-page="tasks"><span>✧</span>My Tasks</button>
     <button data-page="focus"><span>◷</span>Focus Room</button>
     <button data-page="habits"><span>♡</span>Daily Habits</button>
   </nav>
-  <div class="side-bottom">
-    <div class="quote"><b>✿ A little reminder</b>Small steps still move you forward. Your story is being written one day at a time.</div>
-    <div class="profile"><div class="avatar">🪽</div><div><b>Your space</b><small>Dream • Create • Grow</small></div></div>
-  </div>
-</aside>
-<main>
-  <header class="topbar"><div class="crumb" id="crumb">Your dashboard<small id="greeting">A fresh page, a fresh start.</small></div><div class="topright"><div class="date"><span id="dateText">Loading date…</span><small id="dayText"></small></div><div class="clock" id="clock">--:--:--</div></div></header>
-  <section class="hero">
-    <div><div class="eyebrow">✦ WELCOME TO YOUR WORLD</div><h1>Make today<br>your own story<span style="color:#e98fba">.</span></h1><p>Plan your day, focus on your goals, and enjoy every little win.</p></div>
-    <div class="hero-art"><span class="spark s1">✧</span><span class="spark s2">♡</span><span class="spark s3">✦</span><div class="moon">🐱</div></div>
-  </section>
 
-  <section class="page active" id="home">
-    <div class="grid">
+  <div class="side-bottom">
+    <div class="quote">
+      <b>✿ A little reminder</b>
+      Small steps still move you forward. Your story is being written one day at a time.
+    </div>
+    <div class="profile">
+      <div class="avatar">🪽</div>
+      <div><b>Your space</b><small>Dream • Create • Grow</small></div>
+    </div>
+  </div>
+
+</aside>
+
+<main>
+
+<header class="topbar">
+  <div class="crumb" id="crumb">
+    Your dashboard
+    <small id="greeting">A fresh page, a fresh start.</small>
+  </div>
+
+  <div class="topright">
+    <div class="date">
+      <span id="dateText">Loading date...</span>
+      <small id="dayText"></small>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">✦ WELCOME TO YOUR WORLD</div>
+    <h1>Make today<br>your own story<span style="color:#e94b61">.</span></h1>
+    <p>Plan your day, focus on your goals, and enjoy every little win.</p>
+  </div>
+
+  <div class="hero-art">
+    <span class="spark s1">✧</span>
+    <span class="spark s2">✿</span>
+    <span class="spark s3">✦</span>
+
+    <!-- ORIGINAL ANIME PIRATE CAPTAIN ILLUSTRATION -->
+    <svg class="pirate-art" viewBox="0 0 250 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="125" cy="163" rx="76" ry="9" fill="#b21c32" opacity=".12"/>
+      <path d="M68 155 Q73 116 104 108 L147 108 Q181 120 187 155Z" fill="#b51d32"/>
+      <path d="M95 121 L125 145 L155 121 L164 157 L86 157Z" fill="#fff0e8"/>
+      <path d="M113 108 L125 145 L137 108" fill="#d72c43"/>
+      <path d="M105 74 Q83 77 88 105 Q93 128 125 129 Q158 127 163 103 Q165 77 145 72Z" fill="#f5b38f"/>
+      <path d="M87 91 Q88 48 125 47 Q164 48 165 91 Q150 75 125 77 Q102 76 87 91Z" fill="#a80f26"/>
+      <path d="M77 76 Q124 43 174 76 Q158 84 125 82 Q94 83 77 76Z" fill="#e8a12e" stroke="#a65b18" stroke-width="3"/>
+      <path d="M97 94 Q109 88 118 96" stroke="#421b20" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M134 96 Q145 88 154 94" stroke="#421b20" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="108" cy="102" rx="4" ry="5" fill="#32151a"/>
+      <ellipse cx="145" cy="102" rx="4" ry="5" fill="#32151a"/>
+      <path d="M118 116 Q126 122 135 115" stroke="#8f2837" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M100 107 Q107 111 114 108 M137 108 Q145 111 151 107" stroke="#e58b78" stroke-width="2" fill="none"/>
+      <path d="M76 145 Q49 128 57 107 Q66 91 89 104 L99 122Z" fill="#a80f26"/>
+      <path d="M174 145 Q201 128 193 107 Q184 91 161 104 L151 122Z" fill="#a80f26"/>
+      <path d="M54 75 L45 60 L60 65 L68 51 L73 69 L89 69 L76 80Z" fill="#b21c32"/>
+      <path d="M190 75 L201 60 L186 65 L178 51 L173 69 L157 69 L170 80Z" fill="#b21c32"/>
+      <path d="M114 155 L125 169 L136 155" fill="#e8a12e"/>
+      <circle cx="125" cy="149" r="5" fill="#e8a12e"/>
+    </svg>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+<div class="grid">
+
+<div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Today's quests ✨</h2>
+      <div class="sub">Every completed task is a little victory.</div>
+    </div>
+    <span class="pill" id="taskCount">0 QUESTS</span>
+  </div>
+
+  <form class="task-form" id="taskForm">
+    <input id="taskInput" maxlength="90" placeholder="Add a new quest..." autocomplete="off">
+    <button class="add">＋ Add</button>
+  </form>
+
+  <div class="tasks" id="taskList"></div>
+
+  <div class="progress-wrap">
+    <div class="bar"><i id="progressBar"></i></div>
+    <div class="progress-num" id="progressText">0%</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Daily memo 📝</h2>
+      <div class="sub">Keep your thoughts somewhere safe.</div>
+    </div>
+    <span class="pill">AUTO-SAVED</span>
+  </div>
+
+  <textarea class="note-area" id="notes" placeholder="Write an idea, a reminder, or something you want to remember..."></textarea>
+
+  <div class="save-line">
+    <small id="noteStatus">Your memo stays on this device.</small>
+    <button class="save-btn" id="clearNote">Clear memo</button>
+  </div>
+</section>
+
+</div>
+
+<div>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Your little stats 🌷</h2>
+      <div class="sub">A snapshot of today's progress.</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="ico">📚</div><b id="statTasks">0</b><small>QUESTS DONE</small></div>
+    <div class="stat"><div class="ico">⚡</div><b id="statFocus">0</b><small>FOCUS MINUTES</small></div>
+    <div class="stat"><div class="ico">🌱</div><b id="statHabits">0</b><small>HABITS CHECKED</small></div>
+    <div class="stat"><div class="ico">☁️</div><b id="statLeft">0</b><small>QUESTS LEFT</small></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Focus room 🍵</h2>
+      <div class="sub">A quiet little space to concentrate.</div>
+    </div>
+    <span class="pill">POMODORO</span>
+  </div>
+
+  <div class="timer">
+    <div class="timer-mode">
+      <button class="active" data-min="25" data-label="Focus time">FOCUS</button>
+      <button data-min="5" data-label="Short break">SHORT BREAK</button>
+      <button data-min="15" data-label="Long break">LONG BREAK</button>
+    </div>
+
+    <div class="time-display" id="timerDisplay">25:00</div>
+    <div class="timer-caption" id="timerCaption">Focus time — you've got this.</div>
+
+    <div class="timer-actions">
+      <button id="timerStart">Start focus</button>
+      <button class="secondary" id="timerReset">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Daily habits ♡</h2>
+      <div class="sub">Tiny promises to yourself.</div>
+    </div>
+    <span class="pill" id="habitCount">0 / 4</span>
+  </div>
+
+  <div class="habit-list" id="habitList">
+    <label class="habit"><input type="checkbox" data-habit="water"> Drink enough water <em>💧</em></label>
+    <label class="habit"><input type="checkbox" data-habit="study"> Learn something <em>📖</em></label>
+    <label class="habit"><input type="checkbox" data-habit="move"> Move your body <em>🌿</em></label>
+    <label class="habit"><input type="checkbox" data-habit="rest"> Take a proper break <em>☁️</em></label>
+  </div>
+</section>
+
+</div>
+</div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+  <section class="panel">
+    <div class="panel-head">
       <div>
-        <section class="panel">
-          <div class="panel-head"><div><h2>Today's quests ✨</h2><div class="sub">Every completed task is a little victory.</div></div><span class="pill" id="taskCount">0 QUESTS</span></div>
-          <form class="task-form" id="taskForm"><input id="taskInput" maxlength="90" placeholder="Add a new quest…" autocomplete="off"><button class="add">＋ Add</button></form>
-          <div class="tasks" id="taskList"></div>
-          <div class="progress-wrap"><div class="bar"><i id="progressBar"></i></div><div class="progress-num" id="progressText">0%</div></div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><div><h2>Daily memo 📝</h2><div class="sub">Keep your thoughts somewhere safe.</div></div><span class="pill">AUTO-SAVED</span></div>
-          <textarea class="note-area" id="notes" placeholder="Write an idea, a reminder, or something you want to remember…"></textarea>
-          <div class="save-line"><small id="noteStatus">Your memo stays on this device.</small><button class="save-btn" id="clearNote">Clear memo</button></div>
-        </section>
+        <h2>Quest board ✧</h2>
+        <div class="sub">Add, complete, and clear your daily tasks.</div>
       </div>
+      <span class="pill">YOUR TO-DO LIST</span>
+    </div>
+
+    <form class="task-form" id="taskForm2">
+      <input id="taskInput2" maxlength="90" placeholder="What do you want to get done?">
+      <button class="add">＋ Add</button>
+    </form>
+
+    <div class="tasks" id="taskList2"></div>
+  </section>
+</section>
+
+<!-- FOCUS -->
+<section class="page" id="focus">
+  <section class="panel" style="max-width:620px;margin:auto">
+    <div class="panel-head">
       <div>
-        <section class="panel">
-          <div class="panel-head"><div><h2>Your little stats 🌷</h2><div class="sub">A snapshot of today's progress.</div></div></div>
-          <div class="stat-grid">
-            <div class="stat"><div class="ico">📚</div><b id="statTasks">0</b><small>QUESTS DONE</small></div>
-            <div class="stat"><div class="ico">⚡</div><b id="statFocus">0</b><small>FOCUS MINUTES</small></div>
-            <div class="stat"><div class="ico">🌱</div><b id="statHabits">0</b><small>HABITS CHECKED</small></div>
-            <div class="stat"><div class="ico">☁️</div><b id="statLeft">0</b><small>QUESTS LEFT</small></div>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><div><h2>Focus room 🍵</h2><div class="sub">A quiet little space to concentrate.</div></div><span class="pill">POMODORO</span></div>
-          <div class="timer">
-            <div class="timer-mode"><button class="active" data-min="25" data-label="Focus time">FOCUS</button><button data-min="5" data-label="Short break">SHORT BREAK</button><button data-min="15" data-label="Long break">LONG BREAK</button></div>
-            <div class="time-display" id="timerDisplay">25:00</div><div class="timer-caption" id="timerCaption">Focus time — you've got this.</div>
-            <div class="timer-actions"><button id="timerStart">Start focus</button><button class="secondary" id="timerReset">Reset</button></div>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="panel-head"><div><h2>Daily habits ♡</h2><div class="sub">Tiny promises to yourself.</div></div><span class="pill" id="habitCount">0 / 4</span></div>
-          <div class="habit-list" id="habitList">
-            <label class="habit"><input type="checkbox" data-habit="water"> Drink enough water <em>💧</em></label>
-            <label class="habit"><input type="checkbox" data-habit="study"> Learn something <em>📖</em></label>
-            <label class="habit"><input type="checkbox" data-habit="move"> Move your body <em>🌿</em></label>
-            <label class="habit"><input type="checkbox" data-habit="rest"> Take a proper break <em>☁️</em></label>
-          </div>
-        </section>
+        <h2>Your focus sanctuary 🌙</h2>
+        <div class="sub">One thing at a time. No rush.</div>
+      </div>
+      <span class="pill">DEEP WORK</span>
+    </div>
+
+    <div class="timer">
+      <div class="timer-mode">
+        <button class="active" data-min="25" data-label="Focus time">FOCUS</button>
+        <button data-min="5" data-label="Short break">SHORT BREAK</button>
+        <button data-min="15" data-label="Long break">LONG BREAK</button>
+      </div>
+
+      <div class="time-display" id="timerDisplay2">25:00</div>
+      <div class="timer-caption" id="timerCaption2">Focus time — you've got this.</div>
+
+      <div class="timer-actions">
+        <button id="timerStart2">Start focus</button>
+        <button class="secondary" id="timerReset2">Reset</button>
       </div>
     </div>
   </section>
+</section>
 
-  <section class="page" id="tasks"><section class="panel"><div class="panel-head"><div><h2>Quest board ✧</h2><div class="sub">Add, complete, and clear your daily tasks.</div></div><span class="pill">YOUR TO-DO LIST</span></div><form class="task-form" id="taskForm2"><input id="taskInput2" maxlength="90" placeholder="What do you want to get done?" autocomplete="off"><button class="add">＋ Add</button></form><div class="tasks" id="taskList2"></div></section></section>
-  <section class="page" id="focus"><section class="panel" style="max-width:620px;margin:auto"><div class="panel-head"><div><h2>Your focus sanctuary 🌙</h2><div class="sub">One thing at a time. No rush.</div></div><span class="pill">DEEP WORK</span></div><div class="timer"><div class="timer-mode"><button class="active" data-min="25" data-label="Focus time">FOCUS</button><button data-min="5" data-label="Short break">SHORT BREAK</button><button data-min="15" data-label="Long break">LONG BREAK</button></div><div class="time-display" id="timerDisplay2">25:00</div><div class="timer-caption" id="timerCaption2">Focus time — you've got this.</div><div class="timer-actions"><button id="timerStart2">Start focus</button><button class="secondary" id="timerReset2">Reset</button></div></div></section></section>
-  <section class="page" id="habits"><section class="panel" style="max-width:620px;margin:auto"><div class="panel-head"><div><h2>Your daily rituals ♡</h2><div class="sub">Consistency is built from little things.</div></div><span class="pill" id="habitCount2">0 / 4</span></div><div class="habit-list" id="habitList2"></div></section></section>
-  <div class="footer">MADE WITH ♡ FOR YOUR EVERYDAY ADVENTURES · HOSHII 1.0</div>
+<!-- HABITS -->
+<section class="page" id="habits">
+  <section class="panel" style="max-width:620px;margin:auto">
+    <div class="panel-head">
+      <div>
+        <h2>Your daily rituals ♡</h2>
+        <div class="sub">Consistency is built from little things.</div>
+      </div>
+      <span class="pill" id="habitCount2">0 / 4</span>
+    </div>
+    <div class="habit-list" id="habitList2"></div>
+  </section>
+</section>
+
+<div class="footer">MADE WITH ♡ FOR YOUR EVERYDAY ADVENTURES · KITHI 1.1</div>
+
 </main>
 </div>
+
 <div class="toast" id="toast"></div>
+
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const today=()=>new Date().toLocaleDateString('en-CA');
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('hoshii_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('hoshii_'+k,JSON.stringify(v))}};
-let tasks=store.get('tasks',[]), habits=store.get('habits_'+today(),{}), focusTotal=store.get('focus_'+today(),0);
-function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#dateText').textContent=d.toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'});$('#dayText').textContent=d.toLocaleDateString([],{weekday:'long'});let h=d.getHours();$('#greeting').textContent=h<12?'Good morning. Make something wonderful today.':h<17?'Good afternoon. Keep your momentum going.':'Good evening. You did enough to be proud of.'}
-updateClock();setInterval(updateClock,1000);
-function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function renderTasks(){let done=tasks.filter(t=>t.done).length, pct=tasks.length?Math.round(done/tasks.length*100):0;$('#taskCount').textContent=tasks.length+' QUESTS';$('#progressBar').style.width=pct+'%';$('#progressText').textContent=pct+'%';$('#statTasks').textContent=done;$('#statLeft').textContent=tasks.length-done;['#taskList','#taskList2'].forEach(sel=>{let el=$(sel);if(!el)return;el.innerHTML='';if(!tasks.length){el.innerHTML='<div class="empty">🌸 No quests yet. Add one small goal to begin.</div>';return}tasks.forEach(t=>{let row=document.createElement('div');row.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.addEventListener('change',()=>{t.done=cb.checked;store.set('tasks',tasks);renderTasks()});let span=document.createElement('span');span.textContent=t.text;let del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete task';del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);store.set('tasks',tasks);renderTasks()};row.append(cb,span,del);el.append(row)})})}
-function addTask(input){let val=input.value.trim();if(!val)return;tasks.unshift({id:Date.now(),text:val,done:false});store.set('tasks',tasks);input.value='';renderTasks();toast('Quest added ✨')}
-$('#taskForm').onsubmit=e=>{e.preventDefault();addTask($('#taskInput'))};$('#taskForm2').onsubmit=e=>{e.preventDefault();addTask($('#taskInput2'))};
-function renderHabits(){let labels=$$('#habitList input');labels.forEach(x=>x.checked=!!habits[x.dataset.habit]);let count=Object.values(habits).filter(Boolean).length;$('#habitCount').textContent=count+' / 4';$('#habitCount2').textContent=count+' / 4';$('#statHabits').textContent=count;let target=$('#habitList2');if(target){target.innerHTML=$('#habitList').innerHTML;target.querySelectorAll('input').forEach(x=>x.addEventListener('change',()=>setHabit(x)))}}
-function setHabit(x){habits[x.dataset.habit]=x.checked;store.set('habits_'+today(),habits);renderHabits()}
-$('#habitList').addEventListener('change',e=>{if(e.target.matches('input'))setHabit(e.target)});
-$('#habitList2').addEventListener('change',e=>{if(e.target.matches('input'))setHabit(e.target)});
-const note=$('#notes');note.value=store.get('notes','');let noteTimer;note.addEventListener('input',()=>{ $('#noteStatus').textContent='Saving…';clearTimeout(noteTimer);noteTimer=setTimeout(()=>{store.set('notes',note.value);$('#noteStatus').textContent='Saved on this device ✓'},350)});$('#clearNote').onclick=()=>{if(note.value.trim()){note.value='';store.set('notes','');$('#noteStatus').textContent='Memo cleared'}}; 
-let duration=25*60,remaining=duration,interval=null,running=false,modeLabel='Focus time';
-function paintTimer(){let str=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');$('#timerDisplay').textContent=str;$('#timerDisplay2').textContent=str;$('#timerCaption').textContent=modeLabel+' — '+(running?'stay in your flow.':"you've got this.");$('#timerCaption2').textContent=$('#timerCaption').textContent;$('#timerStart').textContent=$('#timerStart2').textContent=running?'Pause':'Start focus'}
-function stopTimer(){clearInterval(interval);interval=null;running=false}
-function startPause(){if(running){stopTimer();paintTimer();return}running=true;paintTimer();interval=setInterval(()=>{remaining--;if(remaining<=0){stopTimer();remaining=0;if(modeLabel==='Focus time'){focusTotal+=duration/60;store.set('focus_'+today(),focusTotal);$('#statFocus').textContent=focusTotal}paintTimer();toast(modeLabel+' complete! Take a little moment 🌸');try{new AudioContext().resume().then(()=>{}).catch(()=>{})}catch{}return}paintTimer()},1000);paintTimer()}
-function resetTimer(){stopTimer();remaining=duration;paintTimer()}
-$$('[data-min]').forEach(b=>b.onclick=()=>{$$('[data-min]').forEach(x=>x.classList.toggle('active',x.dataset.min===b.dataset.min));duration=Number(b.dataset.min)*60;modeLabel=b.dataset.label;resetTimer()});
-$('#timerStart').onclick=$('#timerStart2').onclick=startPause;$('#timerReset').onclick=$('#timerReset2').onclick=resetTimer;
-function nav(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={home:'Your dashboard',tasks:'Your quest board',focus:'Focus sanctuary',habits:'Daily rituals'};$('#crumb').firstChild.textContent=names[page];}
-$$('.nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
-$('#statFocus').textContent=focusTotal;renderTasks();renderHabits();paintTimer();
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const today = () => new Date().toLocaleDateString('en-CA');
+
+const store = {
+  get(k,d) {
+    try { return JSON.parse(localStorage.getItem('kithi_'+k)) ?? d; }
+    catch { return d; }
+  },
+  set(k,v) {
+    localStorage.setItem('kithi_'+k,JSON.stringify(v));
+  }
+};
+
+/* CHERRY BLOSSOM ANIMATION */
+(() => {
+  const layer = $('#sakuraLayer');
+  for(let i=0;i<24;i++) {
+    const petal = document.createElement('i');
+    petal.className = 'petal';
+    petal.style.left = Math.random()*100+'%';
+    petal.style.animationDuration = 11+Math.random()*15+'s';
+    petal.style.animationDelay = -Math.random()*24+'s';
+    petal.style.opacity = .35+Math.random()*.5;
+    layer.appendChild(petal);
+  }
+})();
+
+/* DATA */
+let tasks = store.get('tasks',[]);
+let habits = store.get('habits_'+today(),{});
+let focusTotal = store.get('focus_'+today(),0);
+
+/* CLOCK */
+function updateClock() {
+  const d = new Date();
+
+  $('#clock').textContent =
+    d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+
+  $('#dateText').textContent =
+    d.toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'});
+
+  $('#dayText').textContent =
+    d.toLocaleDateString([],{weekday:'long'});
+
+  const h = d.getHours();
+
+  $('#greeting').textContent =
+    h<12 ? 'Good morning. Make something wonderful today.' :
+    h<17 ? 'Good afternoon. Keep your momentum going.' :
+    'Good evening. You did enough to be proud of.';
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* TOAST */
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+/* TASK MANAGER */
+function renderTasks() {
+  const done = tasks.filter(t=>t.done).length;
+  const pct = tasks.length ? Math.round(done/tasks.length*100) : 0;
+
+  $('#taskCount').textContent = tasks.length+' QUESTS';
+  $('#progressBar').style.width = pct+'%';
+  $('#progressText').textContent = pct+'%';
+  $('#statTasks').textContent = done;
+  $('#statLeft').textContent = tasks.length-done;
+
+  ['#taskList','#taskList2'].forEach(sel=>{
+    const el = $(sel);
+    if(!el) return;
+
+    el.innerHTML = '';
+
+    if(!tasks.length) {
+      el.innerHTML = '<div class="empty">🌸 No quests yet. Add one small goal to begin.</div>';
+      return;
+    }
+
+    tasks.forEach(t=>{
+      const row = document.createElement('div');
+      row.className = 'task'+(t.done?' done':'');
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = t.done;
+
+      cb.addEventListener('change',()=>{
+        t.done = cb.checked;
+        store.set('tasks',tasks);
+        renderTasks();
+      });
+
+      const span = document.createElement('span');
+      span.textContent = t.text;
+
+      const del = document.createElement('button');
+      del.className = 'delete';
+      del.textContent = '×';
+
+      del.onclick = ()=>{
+        tasks = tasks.filter(x=>x.id!==t.id);
+        store.set('tasks',tasks);
+        renderTasks();
+      };
+
+      row.append(cb,span,del);
+      el.append(row);
+    });
+  });
+}
+
+function addTask(input) {
+  const val = input.value.trim();
+  if(!val) return;
+
+  tasks.unshift({
+    id: Date.now(),
+    text: val,
+    done: false
+  });
+
+  store.set('tasks',tasks);
+  input.value = '';
+  renderTasks();
+  toast('Quest added ✨');
+}
+
+$('#taskForm').onsubmit = e=>{
+  e.preventDefault();
+  addTask($('#taskInput'));
+};
+
+$('#taskForm2').onsubmit = e=>{
+  e.preventDefault();
+  addTask($('#taskInput2'));
+};
+
+/* HABITS */
+function renderHabits() {
+  const labels = $$('#habitList input');
+
+  labels.forEach(x=>{
+    x.checked = !!habits[x.dataset.habit];
+  });
+
+  const count = Object.values(habits).filter(Boolean).length;
+
+  $('#habitCount').textContent = count+' / 4';
+  $('#habitCount2').textContent = count+' / 4';
+  $('#statHabits').textContent = count;
+
+  const target = $('#habitList2');
+
+  if(target) {
+    target.innerHTML = $('#habitList').innerHTML;
+
+    target.querySelectorAll('input').forEach(x=>{
+      x.addEventListener('change',()=>setHabit(x));
+    });
+  }
+}
+
+function setHabit(x) {
+  habits[x.dataset.habit] = x.checked;
+  store.set('habits_'+today(),habits);
+  renderHabits();
+}
+
+$('#habitList').addEventListener('change',e=>{
+  if(e.target.matches('input')) setHabit(e.target);
+});
+
+$('#habitList2').addEventListener('change',e=>{
+  if(e.target.matches('input')) setHabit(e.target);
+});
+
+/* NOTES */
+const note = $('#notes');
+note.value = store.get('notes','');
+
+let noteTimer;
+
+note.addEventListener('input',()=>{
+  $('#noteStatus').textContent = 'Saving...';
+
+  clearTimeout(noteTimer);
+
+  noteTimer = setTimeout(()=>{
+    store.set('notes',note.value);
+    $('#noteStatus').textContent = 'Saved on this device ✓';
+  },350);
+});
+
+$('#clearNote').onclick = ()=>{
+  if(note.value.trim()) {
+    note.value = '';
+    store.set('notes','');
+    $('#noteStatus').textContent = 'Memo cleared';
+  }
+};
+
+/* POMODORO TIMER */
+let duration = 25*60;
+let remaining = duration;
+let interval = null;
+let running = false;
+let modeLabel = 'Focus time';
+
+function paintTimer() {
+  const str =
+    String(Math.floor(remaining/60)).padStart(2,'0')+
+    ':'+
+    String(remaining%60).padStart(2,'0');
+
+  $('#timerDisplay').textContent = str;
+  $('#timerDisplay2').textContent = str;
+
+  $('#timerCaption').textContent =
+    modeLabel+' — '+(running?'stay in your flow.':"you've got this.");
+
+  $('#timerCaption2').textContent = $('#timerCaption').textContent;
+
+  $('#timerStart').textContent =
+    $('#timerStart2').textContent = running?'Pause':'Start focus';
+}
+
+function stopTimer() {
+  clearInterval(interval);
+  interval = null;
+  running = false;
+}
+
+function startPause() {
+  if(running) {
+    stopTimer();
+    paintTimer();
+    return;
+  }
+
+  running = true;
+  paintTimer();
+
+  interval = setInterval(()=>{
+    remaining--;
+
+    if(remaining<=0) {
+      stopTimer();
+      remaining = 0;
+
+      if(modeLabel==='Focus time') {
+        focusTotal += duration/60;
+        store.set('focus_'+today(),focusTotal);
+        $('#statFocus').textContent = focusTotal;
+      }
+
+      paintTimer();
+      toast(modeLabel+' complete! Take a little moment 🌸');
+      return;
+    }
+
+    paintTimer();
+  },1000);
+
+  paintTimer();
+}
+
+function resetTimer() {
+  stopTimer();
+  remaining = duration;
+  paintTimer();
+}
+
+$$('[data-min]').forEach(b=>{
+  b.onclick = ()=>{
+    $$('[data-min]').forEach(x=>{
+      x.classList.toggle('active',x.dataset.min===b.dataset.min);
+    });
+
+    duration = Number(b.dataset.min)*60;
+    modeLabel = b.dataset.label;
+    resetTimer();
+  };
+});
+
+$('#timerStart').onclick =
+$('#timerStart2').onclick = startPause;
+
+$('#timerReset').onclick =
+$('#timerReset2').onclick = resetTimer;
+
+/* NAVIGATION */
+function nav(page) {
+  $$('.page').forEach(p=>{
+    p.classList.toggle('active',p.id===page);
+  });
+
+  $$('.nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+
+  const names = {
+    home:'Your dashboard',
+    tasks:'Your quest board',
+    focus:'Focus sanctuary',
+    habits:'Daily rituals'
+  };
+
+  $('#crumb').firstChild.textContent = names[page];
+}
+
+$$('.nav button').forEach(b=>{
+  b.onclick = ()=>nav(b.dataset.page);
+});
+
+/* INITIALIZE */
+$('#statFocus').textContent = focusTotal;
+
+renderTasks();
+renderHabits();
+paintTimer();
+
 </script>
-</body></html>
+</body>
+</html>
